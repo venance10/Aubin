@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You  💌</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    max-width: 800px;
+    width: 100%;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+.initial-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ff1493;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #ff1493;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff1493;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Section cachée */
+.hidden-section {
+    display: none;
+    opacity: 0;
+    margin-top: 20px;
+    flex-direction: column;
+    align-items: center;
+    transition: opacity 0.5s ease;
+}
+
+.hidden-section.show {
+    display: flex;
+    opacity: 1;
+}
+
+@media(min-width: 700px) {
+    .hidden-section {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+}
+
+.hidden-section video {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 20px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    margin-right: 20px;
+}
+
+.hidden-section .message {
+    max-width: 400px;
+    text-align: justify;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Photo initiale -->
+    <img src="a3.jpeg" alt="Sang Aubin" class="initial-photo">
+
+    <h1>Frère Sang💌</h1>
+    <p>Clique pour voir notre message spécial 🎥✨</p>
+
+    <!-- Bouton toggle -->
+    <button onclick="toggleSection()">Cliquer pour voir / fermer</button>
+
+    <!-- Section cachée avec deux vidéos + texte rimé -->
+    <div class="hidden-section" id="hiddenSection">
+        <div>
+            <!-- Vidéo 1 -->
+            <video src="a.mp4" controls muted></video>
+            <!-- Vidéo 2 -->
+            <video src="a2.mp4" controls muted style="margin-top:10px;"></video>
+        </div>
+ <div class="message">
+Frère Aubin Chou ! 👋<br><br>
+Ces vidéos sont pour toi, juste pour un câlin sincère,  
+Que Dieu te protège chaque matin et éclaire chacun de tes pas. 🙏✨<br>
+Que la joie, la paix et la réussite accompagnent toutes tes journées,  
+Merci pour tout ce que tu fais pour nous, pour ton soutien constant et ton amour fraternel. 💖  
+Tu es un frère exceptionnel et précieux, et je veux que tu saches à quel point tu comptes pour moi.<br><br>
+Que ton cœur reste toujours rempli de bonheur,  
+Que ton sourire illumine la vie de ceux qui t’entourent,  
+Et que chaque instant que tu passes soit rempli de souvenirs merveilleux. 🌟💫<br>
+Je suis fier de toi et de tout ce que tu es,  
+De ta générosité, ta patience et ton courage dans les moments difficiles. 💝<br><br>
+Que la vie continue de t’offrir de belles surprises,  
+Des réussites dans tout ce que tu entreprends,  
+Des rires partagés, et des moments précieux avec les gens que tu aimes. 🌈  
+Que chaque jour soit une nouvelle occasion de grandir, d’apprendre et de t’épanouir.<br><br>
+N’oublie jamais que je suis là pour toi, toujours,  
+Pour te soutenir, t’encourager, et partager les moments heureux comme les défis.  
+Ces vidéos sont juste une petite façon de te rappeler combien tu es aimé et combien tu es important pour moi. 💖✨<br><br>
+Clique encore pour fermer si tu le souhaites. 🌈
+</div>
+
+
+    </div>
+
+</div>
+
+<script>
+function toggleSection() {
+    const section = document.getElementById("hiddenSection");
+    const videos = section.querySelectorAll("video");
+
+    if(section.classList.contains("show")) {
+        section.classList.remove("show");
+        videos.forEach(video => video.pause()); // pause toutes les vidéos
+    } else {
+        section.classList.add("show");
+    }
+}
+</script>
+
+</body>
+</html>
